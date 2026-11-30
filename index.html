@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIRA Montage & Bouw | Timmerman & Renovatie</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --accent: #c2591b;
+      --accent-dark: #9a420f;
+      --border: #e4e4e7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      background: #18181b;
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+    .brand span { color: #fb923c; }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.92rem;
+      color: #e4e4e7;
+    }
+    .nav-links a:hover { color: #fb923c; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); }
+    .hero {
+      background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+      color: #fff;
+      padding: 64px 20px;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      max-width: 720px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(251, 146, 60, 0.16);
+      color: #fdba74;
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .hero p {
+      color: #d4d4d8;
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+    .sec-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .sec-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .usp-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 24px;
+    }
+    .usp strong { display: block; font-size: 1rem; color: var(--accent); }
+    .usp span { font-size: 0.88rem; color: var(--muted); }
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      max-width: 640px;
+    }
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: grid;
+      gap: 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .form-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .btn-wa:hover { background: #15803d; }
+    footer {
+      background: #18181b;
+      color: #a1a1aa;
+      padding: 32px 20px;
+      font-size: 0.9rem;
+      margin-top: 32px;
+    }
+    .foot-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">MIRA <span>Montage &amp; Bouw</span></a>
+      <nav class="nav-links">
+        <a href="#diensten">Diensten</a>
+        <a href="#werkwijze">Werkwijze</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">Timmerwerk • Montage • Verbouwing</span>
+      <h1>Betrouwbaar timmer- en renovatiewerk voor woning en bedrijf.</h1>
+      <p>
+        Van strakke montage en aftimmering tot complete verbouwingen en herstelwerk.
+        Duidelijke afspraken, nette oplevering en vakmanschap waar u op kunt bouwen.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn">Gratis offerte aanvragen</a>
+        <a href="https://wa.me/31628511999" target="_blank" class="btn btn-outline">Direct WhatsApp</a>
+      </div>
+
+      <div class="usp-bar">
+        <div class="usp">
+          <strong>Heldere afspraken</strong>
+          <span>Geen verrassingen achteraf</span>
+        </div>
+        <div class="usp">
+          <strong>Nette afwerking</strong>
+          <span>Oog voor detail op elke klus</span>
+        </div>
+        <div class="usp">
+          <strong>Snel contact</strong>
+          <span>Direct bereikbaar via telefoon &amp; WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diensten">
+    <h2 class="sec-title">Diensten</h2>
+    <p class="sec-sub">Een greep uit de werkzaamheden die wij uitvoeren:</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Timmerwerk &amp; Montage</h3>
+        <p>Deuren, kozijnen, plinten, aftimmerwerk, kastenwanden en maatwerk montage.</p>
+      </div>
+      <div class="card">
+        <h3>Renovatie &amp; Verbouwing</h3>
+        <p>Wanden, plafonds, vloeren en het vernieuwen van bestaande ruimtes met strak resultaat.</p>
+      </div>
+      <div class="card">
+        <h3>Onderhoud &amp; Herstel</h3>
+        <p>Snel en vakkundig herstellen van beschadigingen, hang- en sluitwerk en dagelijks onderhoud.</p>
+      </div>
+      <div class="card">
+        <h3>Keuken &amp; Interieurmontage</h3>
+        <p>Plaatsen en uitlijnen van keukens, panelen, wandbekleding en praktische interieuroplossingen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="werkwijze">
+    <h2 class="sec-title">Zo werken wij</h2>
+    <p class="sec-sub">Eenvoudig en overzichtelijk in drie stappen:</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>1. Aanvraag &amp; advies</h3>
+        <p>Stuur een bericht of foto's van de klus. We bespreken de wensen en mogelijkheden.</p>
+      </div>
+      <div class="card">
+        <h3>2. Duidelijke offerte</h3>
+        <p>U ontvangt een helder voorstel met eerlijke prijzen en een realistische planning.</p>
+      </div>
+      <div class="card">
+        <h3>3. Uitvoering &amp; oplevering</h3>
+        <p>Wij voeren het werk netjes uit en leveren de ruimte verzorgd en op tijd op.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="sec-title">Offerte of vraag indienen</h2>
+    <p class="sec-sub">Vul uw gegevens in en verstuur uw aanvraag direct via WhatsApp of e-mail.</p>
+
+    <form id="offerteForm">
+      <label>
+        Naam
+        <input type="text" id="naam" placeholder="Uw naam" required />
+      </label>
+      <label>
+        Telefoonnummer of e-mailadres
+        <input type="text" id="contactGegevens" placeholder="06 ... of naam@voorbeeld.nl" required />
+      </label>
+      <label>
+        Type klus
+        <select id="klusType">
+          <option value="Timmerwerk & Montage">Timmerwerk &amp; Montage</option>
+          <option value="Renovatie & Verbouwing">Renovatie &amp; Verbouwing</option>
+          <option value="Onderhoud & Herstel">Onderhoud &amp; Herstel</option>
+          <option value="Keuken & Interieurmontage">Keuken &amp; Interieurmontage</option>
+          <option value="Overige klus">Overige klus</option>
+        </select>
+      </label>
+      <label>
+        Omschrijving van de klus
+        <textarea id="omschrijving" rows="4" placeholder="Vertel kort wat er moet gebeuren, waar de klus is en wanneer het gewenst is..."></textarea>
+      </label>
+
+      <div class="form-btns">
+        <button type="button" class="btn-wa" onclick="verstuurWhatsApp()">Verstuur via WhatsApp</button>
+        <button type="button" class="btn" onclick="verstuurEmail()">Verstuur via E-mail</button>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <strong>MIRA Montage &amp; Bouw</strong><br />
+        Timmerman &amp; Renovatie<br />
+        KvK: 87695855
+      </div>
+      <div>
+        <strong>Contact</strong><br />
+        Tel / WhatsApp: <a href="tel:0628511999">06 28511999</a><br />
+        E-mail: <a href="mailto:info@Miramontageenbouwaz.nl">info@Miramontageenbouwaz.nl</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function getBerichtTekst() {
+      const naam = document.getElementById("naam").value.trim() || "-";
+      const contact = document.getElementById("contactGegevens").value.trim() || "-";
+      const klus = document.getElementById("klusType").value;
+      const omschrijving = document.getElementById("omschrijving").value.trim() || "-";
+
+      return (
+        "Hallo MIRA Montage & Bouw, ik wil graag een aanvraag doen:\n\n" +
+        "Naam: " + naam + "\n" +
+        "Contact: " + contact + "\n" +
+        "Klus: " + klus + "\n" +
+        "Omschrijving: " + omschrijving
+      );
+    }
+
+    function verstuurWhatsApp() {
+      const tekst = encodeURIComponent(getBerichtTekst());
+      window.open("https://wa.me/31628511999?text=" + tekst, "_blank");
+    }
+
+    function verstuurEmail() {
+      const onderwerp = encodeURIComponent("Offerte-aanvraag - MIRA Montage & Bouw");
+      const body = encodeURIComponent(getBerichtTekst());
+      window.location.href = "mailto:info@Miramontageenbouwaz.nl?subject=" + onderwerp + "&body=" + body;
+    }
+  </script>
+
+</body>
+</html>
